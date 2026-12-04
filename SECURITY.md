@@ -11,7 +11,7 @@ estimate and not a service level.
 
 ## What is in scope
 
-These are five npm packages of CSS custom properties, React components and pure
+These are seven npm packages of CSS custom properties, React components and pure
 functions. There is no server, no database, no authentication and no network
 call anywhere in the published code.
 
