@@ -1,8 +1,8 @@
 # haus
 
-A token-first design system for React, published as five npm packages: OKLCH design tokens with a
-replaceable brand layer, 20 accessible components built on them, and the colour and measurement
-libraries underneath. Light and dark modes; the product brands are light only.
+A token-first design system for React, published as seven npm packages: OKLCH design tokens with a
+replaceable brand layer, 23 accessible components built on them, and the colour, measurement, motion
+and token-conversion libraries underneath. Light and dark modes; the product brands are light only.
 
 ![The haus Storybook: the Composition page, a sign-in form built from haus components, beside the token and component index](screenshots/storybook-composition.png)
 
@@ -18,7 +18,7 @@ libraries underneath. Light and dark modes; the product brands are light only.
   components read roles, never palette steps. [`DESIGN.md` § Layers](./DESIGN.md#layers)
 - **Replaceable brand.** A brand is one file of 71 choices, and two products ship their own on the
   same contract. [`DESIGN.md` § Brands](./DESIGN.md#brands)
-- **Accessible components.** Axe runs in all 20 component suites, every surface is measured
+- **Accessible components.** Axe runs in all 23 component suites, every surface is measured
   against its paired ink, and every focus ring has a forced-colours fallback.
   [`DESIGN.md` § Accessibility](./DESIGN.md#accessibility)
 - **Decided in the open.** 28 numbered decisions, each with what it was chosen over.

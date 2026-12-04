@@ -152,7 +152,7 @@ the [live Storybook](https://haus.hipuku.dev) and a page in the Figma file.
 
 ### Scope
 
-**Decision.** Twenty components, and a component joins only when products that consume haus have
+**Decision.** Twenty-three components, and a component joins only when products that consume haus have
 each built it independently.
 
 **Reason.** Promotion on evidence keeps haus to what more than one product needed, rather than to the
