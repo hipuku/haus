@@ -118,15 +118,16 @@ own `color-scheme` on every element.
 
 ### Typefaces
 
-**Decision.** The default brand sets Manrope for the interface and Fira Code for mono, both from
-Google Fonts. A brand can replace either through `--haus-brand-font-sans` and
-`--haus-brand-font-mono`; core sets Gabarito.
+**Decision.** The default brand sets DM Sans for the interface and DM Mono for mono, both from
+Google Fonts ([decision 0030](#0030-the-dm-typeface)). A brand can replace either through
+`--haus-brand-font-sans` and `--haus-brand-font-mono`; core sets Gabarito and vault keeps Manrope.
 
-**Reason.** Manrope is a variable font from 200 to 800, so the whole type scale ships in one font
-load with no weight snapping. Fira Code has programming ligatures and a compact footprint.
+**Reason.** DM Sans is variable on weight and optical size, so the whole type scale ships in one
+font load, and the optical axis follows the size each role sets. All three mono roles are regular,
+so DM Mono loads one file.
 
-**Alternatives.** A serif display face. It did not sit with the rest of the scale inside components,
-and no component needed it.
+**Alternatives.** Manrope and Fira Code, the defaults until decision 0030: Manrope has no optical
+axis. A serif display face, not taken because no component or product needed one.
 
 ### Type roles
 
@@ -146,8 +147,9 @@ only size and weight drifted the same way, settled in
 
 ## Components
 
-Avatar, Badge, Button, Callout, Card, Checkbox, Divider, EmptyState, IconButton, Input, Modal,
-Popover, RadioGroup, Select, Spinner, Tabs, Textarea, Toast, Toggle and Tooltip. Each has a story in
+Avatar, Badge, Button, Callout, Card, Checkbox, ConfirmDialog, Divider, Drawer, EmptyState,
+IconButton, Input, Menu, Modal, Popover, RadioGroup, Select, Spinner, Tabs, Textarea, Toast, Toggle
+and Tooltip. Each has a story in
 the [live Storybook](https://haus.hipuku.dev) and a page in the Figma file.
 
 ### Scope
@@ -189,7 +191,7 @@ toolchain and make each component's styles depend on Tailwind's class names.
 - A union prop type exports each half by name
   ([0023](#0023-union-prop-type-halves)).
 
-**Reason.** A consumer who has learned one component has learned the prop vocabulary of all 20.
+**Reason.** A consumer who has learned one component has learned the prop vocabulary of all 23.
 
 ### Motion
 
@@ -205,7 +207,7 @@ would no longer show which state it is in.
 
 ## Accessibility
 
-Axe runs in all 20 component suites. `contrast.test.ts` measures every surface and ink pair against
+Axe runs in all 23 component suites. `contrast.test.ts` measures every surface and ink pair against
 WCAG AA with `haus-colour-utils`, and the focus ring against three surfaces at 3:1. Keyboard tests
 cover arrows, Space, Escape and tab stops, and Modal's test checks that focus is trapped and
 returned. The full list of what is checked, what is not, and the known limitations is in

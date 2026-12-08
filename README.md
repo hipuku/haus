@@ -16,12 +16,12 @@ and token-conversion libraries underneath. Light and dark modes; the product bra
 
 - **Four token layers.** Primitives, brand, semantics and motion, each in its own cascade layer;
   components read roles, never palette steps. [`DESIGN.md` § Layers](./DESIGN.md#layers)
-- **Replaceable brand.** A brand is one file of 71 choices, and two products ship their own on the
+- **Replaceable brand.** A brand is one file of 73 choices, and two products ship their own on the
   same contract. [`DESIGN.md` § Brands](./DESIGN.md#brands)
 - **Accessible components.** Axe runs in all 23 component suites, every surface is measured
   against its paired ink, and every focus ring has a forced-colours fallback.
   [`DESIGN.md` § Accessibility](./DESIGN.md#accessibility)
-- **Decided in the open.** 28 numbered decisions, each with what it was chosen over.
+- **Decided in the open.** 31 numbered decisions, each with what it was chosen over.
   [`DESIGN.md` § Decisions](./DESIGN.md#decisions)
 - **Generated, not copied.** The primitives, the motion layer and the typed constants are generated
   from the token file, and the brand map type from `brand.css`; CI fails if either drifts.
