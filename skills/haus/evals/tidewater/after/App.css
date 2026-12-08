@@ -1,0 +1,231 @@
+/* Tidewater campaign page. haus has no layout components, so layout is here,
+   read entirely from haus roles. Breakpoints are in em: haus has no breakpoint
+   tokens. */
+
+.container {
+  inline-size: 100%;
+  max-inline-size: 120ch;
+  margin-inline: auto;
+  padding-inline: var(--haus-space-inset-md);
+}
+
+@media (min-width: 48em) {
+  .container {
+    padding-inline: var(--haus-space-inset-3xl);
+  }
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.site-header {
+  background-color: var(--haus-color-surface-inverse);
+  color: var(--haus-color-ink-inverse);
+  padding-block: var(--haus-space-inset-md);
+}
+
+.wordmark {
+  font-family: var(--haus-font-sans);
+  font-size: var(--haus-type-heading-sm-size);
+  font-weight: var(--haus-type-heading-sm-weight);
+  line-height: var(--haus-type-heading-sm-leading);
+  letter-spacing: var(--haus-type-heading-sm-tracking);
+}
+
+/* ── Hero: sea-foam band, deep-ocean ink ────────────────────────────────── */
+
+.hero {
+  background-color: var(--haus-color-primary-subtle);
+  color: var(--haus-color-primary-on-subtle);
+  padding-block: var(--haus-space-inset-5xl);
+}
+
+@media (min-width: 48em) {
+  .hero {
+    padding-block: var(--haus-space-inset-7xl);
+  }
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--haus-space-stack-lg);
+}
+
+.eyebrow {
+  font-family: var(--haus-font-sans);
+  font-size: var(--haus-type-label-eyebrow-size);
+  font-weight: var(--haus-type-label-eyebrow-weight);
+  line-height: var(--haus-type-label-eyebrow-leading);
+  letter-spacing: var(--haus-type-label-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+/* display is haus's largest type role (30px). A bigger campaign headline would
+   need a new role; it is not hard-coded here. */
+.hero-title {
+  max-inline-size: 22ch;
+  font-family: var(--haus-font-sans);
+  font-size: var(--haus-type-display-size);
+  font-weight: var(--haus-type-display-weight);
+  line-height: var(--haus-type-display-leading);
+  letter-spacing: var(--haus-type-display-tracking);
+  text-wrap: balance;
+}
+
+.hero-pitch {
+  max-inline-size: 52ch;
+  font-family: var(--haus-font-sans);
+  font-size: var(--haus-type-body-lg-size);
+  font-weight: var(--haus-type-body-lg-weight);
+  line-height: var(--haus-type-body-lg-leading);
+  letter-spacing: var(--haus-type-body-lg-tracking);
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.section {
+  padding-block: var(--haus-space-inset-5xl);
+}
+
+.section + .section {
+  padding-block-start: 0;
+}
+
+.section-title {
+  font-family: var(--haus-font-sans);
+  font-size: var(--haus-type-heading-lg-size);
+  font-weight: var(--haus-type-heading-lg-weight);
+  line-height: var(--haus-type-heading-lg-leading);
+  letter-spacing: var(--haus-type-heading-lg-tracking);
+  text-wrap: balance;
+}
+
+/* ── Benefits ───────────────────────────────────────────────────────────── */
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28ch), 1fr));
+  gap: var(--haus-space-gap-lg);
+  margin-block-start: var(--haus-space-stack-xl);
+}
+
+.benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--haus-space-stack-xs);
+}
+
+.benefit-title {
+  margin-block-start: var(--haus-space-stack-2xs);
+  font-family: var(--haus-font-sans);
+  font-size: var(--haus-type-heading-sm-size);
+  font-weight: var(--haus-type-heading-sm-weight);
+  line-height: var(--haus-type-heading-sm-leading);
+  letter-spacing: var(--haus-type-heading-sm-tracking);
+}
+
+.benefit-body {
+  color: var(--haus-color-ink-secondary);
+}
+
+/* ── Sign-up ────────────────────────────────────────────────────────────── */
+
+.signup {
+  display: grid;
+  gap: var(--haus-space-stack-2xl);
+  align-items: start;
+}
+
+@media (min-width: 60em) {
+  .signup {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: var(--haus-space-gap-5xl);
+  }
+}
+
+.signup-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--haus-space-stack-md);
+}
+
+.signup-lede {
+  max-inline-size: 52ch;
+  color: var(--haus-color-ink-secondary);
+  font-family: var(--haus-font-sans);
+  font-size: var(--haus-type-body-lg-size);
+  font-weight: var(--haus-type-body-lg-weight);
+  line-height: var(--haus-type-body-lg-leading);
+  letter-spacing: var(--haus-type-body-lg-tracking);
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--haus-space-stack-lg);
+}
+
+.form-note {
+  color: var(--haus-color-ink-secondary);
+  font-family: var(--haus-font-sans);
+  font-size: var(--haus-type-body-sm-size);
+  font-weight: var(--haus-type-body-sm-weight);
+  line-height: var(--haus-type-body-sm-leading);
+  letter-spacing: var(--haus-type-body-sm-tracking);
+}
+
+/* The Select's visible label, matching what Input draws for its own. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--haus-space-gap-2xs);
+}
+
+.field-label {
+  color: var(--haus-color-ink-primary);
+  font-family: var(--haus-font-sans);
+  font-size: var(--haus-type-label-field-size);
+  font-weight: var(--haus-type-label-field-weight);
+  line-height: var(--haus-type-label-field-leading);
+  letter-spacing: var(--haus-type-label-field-tracking);
+}
+
+.field-required {
+  color: var(--haus-color-error-default);
+  margin-inline-start: var(--haus-space-stack-2xs);
+}
+
+.signup-form > :last-child {
+  align-self: stretch;
+}
+
+@media (min-width: 36em) {
+  .signup-form > :last-child {
+    align-self: flex-start;
+  }
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+
+.site-footer {
+  border-block-start: var(--haus-border-width-default) solid var(--haus-color-border-subtle);
+  padding-block: var(--haus-space-inset-xl);
+  color: var(--haus-color-ink-secondary);
+  font-family: var(--haus-font-sans);
+  font-size: var(--haus-type-body-sm-size);
+  font-weight: var(--haus-type-body-sm-weight);
+  line-height: var(--haus-type-body-sm-leading);
+  letter-spacing: var(--haus-type-body-sm-tracking);
+}
+
+/* ── Toast placement: haus draws the toast, the page places and times it ── */
+
+.toast-region {
+  position: fixed;
+  inset-block-end: var(--haus-space-inset-lg);
+  inset-inline-end: var(--haus-space-inset-lg);
+  z-index: var(--haus-z-toast);
+  inline-size: min(var(--haus-toast-width), calc(100vw - 2 * var(--haus-space-inset-lg)));
+}
