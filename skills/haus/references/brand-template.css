@@ -1,0 +1,115 @@
+/* ─── haus brand template ─────────────────────────────────────────────────────
+   Copy to your project as brands/<client>.css, replace <client>, and import it
+   AFTER '@hipuku/tokens/index.css'. Apply it with data-haus-theme="<client>" on
+   any element; it nests.
+
+   The rules (from DESIGN.md decisions 0003, 0014, 0015, 0016, 0019, 0031):
+   - Raw colour values live ONLY in the ramp declarations at the top.
+   - The base tier is required: all 30 entries. BrandMap fails a build without them.
+   - Feedback is optional, all or nothing PER RAMP (info, success, warning, error).
+     Delete a whole ramp to inherit haus's; never half of one.
+   - Form is optional, all or nothing per group (radius, elevation).
+   - Typeface and overlay widths are optional, entry by entry.
+   - Don't restate an entry at the value haus already gives: delete it instead.
+   - Mark any value you had to derive with DERIVED and say from what.
+   - Check every ink against its surface: 4.5:1 for text, 3:1 for borders,
+     controls and large glyphs.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@layer haus.brand {
+  [data-haus-theme='<client>'] {
+    /* ── The client's ramps, in OKLCH. Name them after the client's own colour
+       names, or a neutral and an accent. 0 is the lightest step. ── */
+    --haus-client-0: oklch(___% ___ ___);
+    --haus-client-50: oklch(___% ___ ___);
+    --haus-client-100: oklch(___% ___ ___);
+    /* … every step you need, through 950 … */
+    --haus-accent-500: oklch(___% ___ ___);
+
+    /* ══ BASE: required, 30 entries ══ */
+    --haus-brand-surface-default: var(--haus-client-___);
+    --haus-brand-surface-subtle: var(--haus-client-___);
+    --haus-brand-surface-raised: var(--haus-client-___);
+    --haus-brand-surface-overlay: var(--haus-client-___);
+    --haus-brand-surface-sunken: var(--haus-client-___);
+    --haus-brand-surface-inverse: var(--haus-client-___);
+    --haus-brand-surface-disabled: var(--haus-client-___);
+    --haus-brand-surface-inverse-hover: oklch(from var(--haus-client-0) l c h / 0.1);
+    --haus-brand-ink-primary: var(--haus-client-___);
+    --haus-brand-ink-secondary: var(--haus-client-___);
+    --haus-brand-ink-tertiary: var(--haus-client-___);
+    --haus-brand-ink-placeholder: var(--haus-client-___);
+    --haus-brand-ink-disabled: var(--haus-client-___);
+    --haus-brand-ink-inverse: var(--haus-client-___);
+    --haus-brand-ink-link: var(--haus-accent-___);
+    --haus-brand-ink-on-primary: var(--haus-client-___);
+    --haus-brand-border-subtle: var(--haus-client-___);
+    --haus-brand-border-default: var(--haus-client-___);
+    --haus-brand-border-strong: var(--haus-client-___);
+    --haus-brand-border-control: var(--haus-client-___);
+    --haus-brand-border-disabled: var(--haus-client-___);
+    --haus-brand-border-inverse: oklch(from var(--haus-client-0) l c h / 0.3);
+    --haus-brand-border-inverse-hover: oklch(from var(--haus-client-0) l c h / 0.5);
+    --haus-brand-primary-default: var(--haus-accent-___);
+    --haus-brand-primary-hover: var(--haus-accent-___);
+    --haus-brand-primary-pressed: var(--haus-accent-___);
+    --haus-brand-primary-subtle: var(--haus-accent-___);
+    --haus-brand-primary-on-subtle: var(--haus-accent-___);
+    --haus-brand-primary-disabled: var(--haus-client-___);
+    --haus-brand-backdrop: oklch(from var(--haus-client-950) l c h / var(--haus-opacity-60));
+
+    /* ══ FEEDBACK: optional, all or nothing per ramp. Delete a whole ramp to inherit haus's. ══ */
+    /* brand */
+    --haus-brand-info-subtle: var(--haus-brand-___);
+    --haus-brand-info-border: var(--haus-brand-___);
+    --haus-brand-info-default: var(--haus-brand-___);
+    --haus-brand-info-on-subtle: var(--haus-brand-___);
+    --haus-brand-info-on-default: var(--haus-brand-___);
+    --haus-brand-info-emphasis: var(--haus-brand-___);
+    --haus-brand-success-subtle: var(--haus-brand-___);
+    --haus-brand-success-border: var(--haus-brand-___);
+    --haus-brand-success-default: var(--haus-brand-___);
+    --haus-brand-success-on-subtle: var(--haus-brand-___);
+    --haus-brand-success-on-default: var(--haus-brand-___);
+    --haus-brand-success-solid: var(--haus-brand-___);
+    --haus-brand-success-emphasis: var(--haus-brand-___);
+    --haus-brand-warning-subtle: var(--haus-brand-___);
+    --haus-brand-warning-border: var(--haus-brand-___);
+    --haus-brand-warning-default: var(--haus-brand-___);
+    --haus-brand-warning-on-subtle: var(--haus-brand-___);
+    --haus-brand-warning-on-default: var(--haus-brand-___);
+    --haus-brand-warning-solid: var(--haus-brand-___);
+    --haus-brand-warning-emphasis: var(--haus-brand-___);
+    --haus-brand-error-subtle: var(--haus-brand-___);
+    --haus-brand-error-border: var(--haus-brand-___);
+    --haus-brand-error-default: var(--haus-brand-___);
+    --haus-brand-error-on-subtle: var(--haus-brand-___);
+    --haus-brand-error-on-default: var(--haus-brand-___);
+    --haus-brand-error-emphasis: var(--haus-brand-___);
+
+    /* ══ FORM: optional, all or nothing per group. Values are haus primitives
+       (--haus-radius-*, --haus-shadow-*) or the client's own. ══ */
+    --haus-brand-radius-control: var(--haus-radius-___);
+    --haus-brand-radius-surface: var(--haus-radius-___);
+    --haus-brand-radius-overlay: var(--haus-radius-___);
+    --haus-brand-radius-marker: var(--haus-radius-___);
+    --haus-brand-elevation-raised: var(--haus-shadow-___);
+    --haus-brand-elevation-floating: var(--haus-shadow-___);
+    --haus-brand-elevation-overlay: var(--haus-shadow-___);
+
+    /* ══ TYPEFACE: optional. Load the font yourself; this only names it. ══ */
+    --haus-brand-font-sans: 'Client Sans', system-ui, sans-serif;
+    --haus-brand-font-mono: 'Client Mono', ui-monospace, monospace;
+
+    /* ══ OVERLAY WIDTHS: optional, rarely needed. Omit unless the client's layout
+       is denser or wider than haus's. ══ */
+    /* --haus-brand-modal-width-sm: … */
+    /* --haus-brand-modal-width-md: … */
+    /* --haus-brand-modal-width-lg: … */
+    /* --haus-brand-modal-width-xl: … */
+    /* --haus-brand-popover-width-sm: … */
+    /* --haus-brand-popover-width-md: … */
+    /* --haus-brand-popover-width-lg: … */
+    /* --haus-brand-popover-width-xl: … */
+  }
+}

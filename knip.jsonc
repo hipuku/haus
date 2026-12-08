@@ -7,7 +7,9 @@
   "tsup": false,
   "workspaces": {
     ".": {
-      "entry": ["scripts/*.mjs", "scripts/**/*.test.mjs"],
+      "entry": ["scripts/*.mjs", "scripts/**/*.test.mjs", "skills/*/scripts/*.mjs"],
+      // The skill's check runs in a consumer project and loads @hipuku/tokens from there.
+      "ignoreDependencies": ["@hipuku/tokens"],
     },
     "packages/*": {
       "entry": ["src/index.ts", "src/**/*.test.{ts,tsx}"],
