@@ -1,5 +1,9 @@
 # haus
 
+**In use:** core, vault, drift and maple install haus from npm. Given the same page brief, Claude Code
+wrote 9 raw values and 7 primitive token reads without haus's [Claude skill](./skills/haus/), and
+none with it.
+
 A token-first design system for React, published as seven npm packages: OKLCH design tokens with a
 replaceable brand layer, 23 accessible components built on them, and the colour, measurement, motion
 and token-conversion libraries underneath. Light and dark modes; the product brands are light only.
