@@ -4263,7 +4263,7 @@
   "components": [
     {
       "name": "Avatar",
-      "page": "-> Avatar",
+      "page": "→ Avatar",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4312,7 +4312,7 @@
     },
     {
       "name": "Badge",
-      "page": "-> Badge",
+      "page": "→ Badge",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4345,7 +4345,7 @@
     },
     {
       "name": "Button",
-      "page": "-> Buttons",
+      "page": "→ Buttons",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4399,7 +4399,7 @@
     },
     {
       "name": "Callout",
-      "page": "-> Callout",
+      "page": "→ Callout",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4428,7 +4428,7 @@
     },
     {
       "name": "Card",
-      "page": "-> Cards",
+      "page": "→ Cards",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4463,7 +4463,7 @@
     },
     {
       "name": "Checkbox",
-      "page": "-> Checkbox",
+      "page": "→ Checkbox",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4523,7 +4523,7 @@
     },
     {
       "name": "Divider",
-      "page": "-> Divider",
+      "page": "→ Divider",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4549,7 +4549,7 @@
     },
     {
       "name": "EmptyState",
-      "page": "-> Empty State",
+      "page": "→ Empty State",
       "type": "COMPONENT",
       "inSet": false,
       "props": [
@@ -4582,28 +4582,28 @@
     },
     {
       "name": "Icon/Arrow left",
-      "page": "-> IconButton",
+      "page": "→ IconButton",
       "type": "COMPONENT",
       "inSet": false,
       "props": []
     },
     {
       "name": "Icon/Plus",
-      "page": "-> IconButton",
+      "page": "→ IconButton",
       "type": "COMPONENT",
       "inSet": false,
       "props": []
     },
     {
       "name": "Icon/Settings",
-      "page": "-> IconButton",
+      "page": "→ IconButton",
       "type": "COMPONENT",
       "inSet": false,
       "props": []
     },
     {
       "name": "IconButton",
-      "page": "-> IconButton",
+      "page": "→ IconButton",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4657,7 +4657,7 @@
     },
     {
       "name": "Input",
-      "page": "-> Input",
+      "page": "→ Input",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4732,7 +4732,7 @@
     },
     {
       "name": "Modal",
-      "page": "-> Modal",
+      "page": "→ Modal",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4784,7 +4784,7 @@
     },
     {
       "name": "Popover",
-      "page": "-> Popover",
+      "page": "→ Popover",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4821,7 +4821,7 @@
     },
     {
       "name": "Radio",
-      "page": "-> Radio",
+      "page": "→ Radio",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4865,7 +4865,7 @@
     },
     {
       "name": "RadioGroup",
-      "page": "-> Radio",
+      "page": "→ Radio",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4906,7 +4906,7 @@
     },
     {
       "name": "Select",
-      "page": "-> Select",
+      "page": "→ Select",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4935,7 +4935,7 @@
     },
     {
       "name": "Select option",
-      "page": "-> Select",
+      "page": "→ Select",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4962,7 +4962,7 @@
     },
     {
       "name": "Spinner",
-      "page": "-> Spinner",
+      "page": "→ Spinner",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -4979,7 +4979,7 @@
     },
     {
       "name": "Tab",
-      "page": "-> Tabs",
+      "page": "→ Tabs",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -5021,7 +5021,7 @@
     },
     {
       "name": "Tabs",
-      "page": "-> Tabs",
+      "page": "→ Tabs",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -5046,7 +5046,7 @@
     },
     {
       "name": "Textarea",
-      "page": "-> Textarea",
+      "page": "→ Textarea",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -5111,7 +5111,7 @@
     },
     {
       "name": "Toast",
-      "page": "-> Toast",
+      "page": "→ Toast",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -5163,7 +5163,7 @@
     },
     {
       "name": "Toggle",
-      "page": "-> Toggle",
+      "page": "→ Toggle",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -5225,7 +5225,7 @@
     },
     {
       "name": "Tooltip",
-      "page": "-> Tooltip",
+      "page": "→ Tooltip",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -5246,7 +5246,7 @@
     },
     {
       "name": "Menu",
-      "page": "-> Menu",
+      "page": "→ Menu",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -5273,7 +5273,7 @@
     },
     {
       "name": "ConfirmDialog",
-      "page": "-> ConfirmDialog",
+      "page": "→ ConfirmDialog",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
@@ -5297,7 +5297,7 @@
     },
     {
       "name": "Drawer",
-      "page": "-> Drawer",
+      "page": "→ Drawer",
       "type": "COMPONENT_SET",
       "inSet": false,
       "props": [
