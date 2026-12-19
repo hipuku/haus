@@ -1,0 +1,94 @@
+/* ─── haus brand · tidewater ──────────────────────────────────────────────────
+   Tidewater Swim School. Three client colours:
+
+     deep ocean blue  #0B3D5C  the main colour   → primary
+     sea-foam         #7FD1C7  the accent        → primary-subtle
+     warm sand        #F4EBDD  backgrounds       → surface-default
+
+   Everything else is DERIVED from those three and marked so a person can
+   confirm it. Light only, like every product brand: it is applied on <html>,
+   and haus's dark rules skip a root that names a brand.
+
+   The feedback tier is omitted (the client has no status colours), so info,
+   success, warning and error inherit haus's. Radius and elevation inherit too.
+
+   Written against haus-components 3.2.0, which is behind the docs in two ways
+   this file answers:
+   - Select's placeholder reads ink-tertiary, not ink-placeholder, so
+     ink-tertiary is set to reach 4.5:1 on surface-default and surface-subtle.
+   - Input and Select edges read border-default, not border-control, so
+     border-default is set to reach 3:1 on the surfaces a form sits on.
+
+   Contrast, measured from the OKLCH values below (WCAG 2 relative luminance):
+     ink-primary    on surface-default   14.6:1   on surface-subtle 13.2:1
+     ink-secondary  on surface-default    7.7:1   on surface-subtle  7.0:1
+     ink-tertiary   on surface-default    5.7:1   on surface-subtle  5.2:1
+     ink-link       on surface-default    9.7:1
+     ink-on-primary on primary-default   11.1:1   hover 13.1:1  pressed 15.0:1
+     primary-on-subtle on primary-subtle  9.7:1
+     ink-inverse    on surface-inverse   16.7:1
+     border-default on surface-default    3.3:1   on surface-raised  3.8:1
+     border-control on surface-default    4.6:1   on surface-subtle  4.2:1
+     primary-default (focus ring) on primary-subtle 6.5:1
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@layer haus.brand {
+  [data-haus-theme='tidewater'] {
+    /* ── Sand: the warm neutral for surfaces. 50 is the client's. ── */
+    --haus-sand-0: oklch(98.8% 0.006 85); /* DERIVED: a warm near-white for cards and panels, so they lift off the sand page */
+    --haus-sand-50: oklch(94.3% 0.021 79); /* client: warm sand #F4EBDD */
+    --haus-sand-100: oklch(91% 0.026 79); /* DERIVED: one step darker than the client's sand, for subtle fills */
+    --haus-sand-200: oklch(87% 0.03 79); /* DERIVED: sunken fills and the faintest divider */
+    --haus-sand-300: oklch(81% 0.03 79); /* DERIVED: disabled edges */
+
+    /* ── Tide: a low-chroma grey on the ocean's hue, for secondary ink and
+       borders. None of it is the client's; all of it is DERIVED from the ocean
+       hue so greys read as part of the palette rather than a neutral grey. ── */
+    --haus-tide-400: oklch(60% 0.03 240); /* DERIVED: first step that clears 3:1 on sand, for field edges */
+    --haus-tide-500: oklch(52% 0.035 240); /* DERIVED */
+    --haus-tide-600: oklch(47% 0.04 240); /* DERIVED: clears 4.5:1 on sand-100 for placeholder text */
+    --haus-tide-700: oklch(40% 0.045 240); /* DERIVED */
+
+    /* ── Ocean: the main colour. 500 is the client's. ── */
+    --haus-ocean-500: oklch(34.5% 0.074 242); /* client: deep ocean blue #0B3D5C */
+    --haus-ocean-600: oklch(30% 0.068 242); /* DERIVED: hover, one step darker */
+    --haus-ocean-700: oklch(26% 0.06 242); /* DERIVED: pressed, one step past hover */
+    --haus-ocean-900: oklch(22% 0.045 242); /* DERIVED: body ink and the inverse surface, the ocean at depth */
+    --haus-ocean-950: oklch(15% 0.03 242); /* DERIVED: backdrop base */
+
+    /* ── Sea-foam: the accent. 300 is the client's. ── */
+    --haus-seafoam-300: oklch(80.5% 0.082 186); /* client: sea-foam #7FD1C7 */
+
+    /* ══ BASE: required ══ */
+    --haus-brand-surface-default: var(--haus-sand-50);
+    --haus-brand-surface-subtle: var(--haus-sand-100);
+    --haus-brand-surface-raised: var(--haus-sand-0);
+    --haus-brand-surface-overlay: var(--haus-sand-0);
+    --haus-brand-surface-sunken: var(--haus-sand-200);
+    --haus-brand-surface-inverse: var(--haus-ocean-900);
+    --haus-brand-surface-disabled: var(--haus-sand-100);
+    --haus-brand-surface-inverse-hover: oklch(from var(--haus-sand-0) l c h / 0.1);
+    --haus-brand-ink-primary: var(--haus-ocean-900);
+    --haus-brand-ink-secondary: var(--haus-tide-700);
+    --haus-brand-ink-tertiary: var(--haus-tide-600);
+    --haus-brand-ink-placeholder: var(--haus-tide-600);
+    --haus-brand-ink-disabled: var(--haus-tide-400);
+    --haus-brand-ink-inverse: var(--haus-sand-0);
+    --haus-brand-ink-link: var(--haus-ocean-500);
+    --haus-brand-ink-on-primary: var(--haus-sand-0);
+    --haus-brand-border-subtle: var(--haus-sand-200);
+    --haus-brand-border-default: var(--haus-tide-400);
+    --haus-brand-border-strong: var(--haus-tide-500);
+    --haus-brand-border-control: var(--haus-tide-500);
+    --haus-brand-border-disabled: var(--haus-sand-300);
+    --haus-brand-border-inverse: oklch(from var(--haus-sand-0) l c h / 0.3);
+    --haus-brand-border-inverse-hover: oklch(from var(--haus-sand-0) l c h / 0.5);
+    --haus-brand-primary-default: var(--haus-ocean-500);
+    --haus-brand-primary-hover: var(--haus-ocean-600);
+    --haus-brand-primary-pressed: var(--haus-ocean-700);
+    --haus-brand-primary-subtle: var(--haus-seafoam-300);
+    --haus-brand-primary-on-subtle: var(--haus-ocean-900);
+    --haus-brand-primary-disabled: var(--haus-sand-200);
+    --haus-brand-backdrop: oklch(from var(--haus-ocean-950) l c h / var(--haus-opacity-60));
+  }
+}

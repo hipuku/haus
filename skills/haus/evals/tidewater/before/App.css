@@ -1,0 +1,378 @@
+/* Page layout for the Tidewater campaign. Colour, spacing, radius and type come
+   from haus roles; the Tidewater brand (theme/tidewater.css) decides what those
+   roles are. The sea-foam accent is read off the brand's own ramp, because
+   haus has no "accent" role and borrowing a status colour for it would lie. */
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--haus-space-inset-lg);
+}
+
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: var(--haus-space-inset-3xl);
+  }
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.site-header {
+  background-color: var(--haus-color-surface-inverse);
+  color: var(--haus-color-ink-inverse);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  min-height: 4rem;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--haus-space-gap-xs);
+  font-weight: var(--haus-weight-bold);
+  font-size: var(--haus-type-heading-sm-size);
+  letter-spacing: var(--haus-type-heading-sm-tracking);
+}
+
+.wordmark__mark {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: var(--tidewater-seafoam-400);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+.wordmark__mark circle {
+  fill: var(--tidewater-seafoam-400);
+  stroke: none;
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  background-color: var(--haus-color-surface-inverse);
+  color: var(--haus-color-ink-inverse);
+  padding-block: var(--haus-space-inset-5xl) var(--haus-space-inset-7xl);
+  overflow: hidden;
+
+  /* The hero is a dark surface inside a light brand, so the roles a primary
+     Button and the focus ring read are re-pointed for this subtree: sea-foam
+     button, ocean text on it, and a sea-foam ring that shows on the blue. The
+     focus ring has to be restated, not just border-focus, because it was
+     resolved where it was declared (the root) and inherits as a finished value. */
+  --haus-color-primary-default: var(--tidewater-seafoam-400);
+  --haus-color-primary-hover: var(--tidewater-seafoam-200);
+  --haus-color-primary-pressed: var(--tidewater-seafoam-300);
+  --haus-color-ink-on-primary: var(--tidewater-ocean-500);
+  --haus-color-border-focus: var(--tidewater-seafoam-400);
+  --haus-focus-ring: 0 0 0 2px var(--tidewater-ocean-500), 0 0 0 4px var(--tidewater-seafoam-400);
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    padding-block: var(--haus-space-inset-7xl) calc(var(--haus-space-inset-7xl) * 1.5);
+  }
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  margin-block-end: var(--haus-space-stack-lg);
+  padding: var(--haus-space-inset-2xs) var(--haus-space-inset-sm);
+  border-radius: var(--haus-radius-pill);
+  border: var(--haus-border-width-default) solid var(--haus-color-border-inverse);
+  color: var(--tidewater-seafoam-200);
+  font-size: var(--haus-type-label-eyebrow-size);
+  font-weight: var(--haus-type-label-eyebrow-weight);
+  letter-spacing: var(--haus-type-label-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+.hero__title {
+  max-width: 14ch;
+  /* Above haus's type ladder (it stops at 30px) on purpose: this is a
+     campaign headline, not product UI. */
+  font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.hero__accent {
+  color: var(--tidewater-seafoam-400);
+}
+
+.hero__pitch {
+  max-width: 36rem;
+  margin-block-start: var(--haus-space-stack-xl);
+  color: var(--tidewater-ocean-200);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: var(--haus-leading-relaxed);
+}
+
+.hero__actions {
+  margin-block-start: var(--haus-space-stack-4xl);
+}
+
+.hero__actions > * {
+  font-weight: var(--haus-weight-bold);
+}
+
+.hero__wave {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  display: block;
+  width: 100%;
+  height: clamp(2rem, 6vw, 5rem);
+  fill: var(--haus-color-surface-subtle);
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.section {
+  padding-block: var(--haus-space-inset-6xl);
+}
+
+.section__title {
+  color: var(--haus-color-primary-default);
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  font-weight: 800;
+  line-height: var(--haus-leading-tight);
+  letter-spacing: -0.02em;
+}
+
+/* ── Benefits ───────────────────────────────────────────────────────────── */
+
+.benefits {
+  padding-block-start: var(--haus-space-inset-4xl);
+}
+
+.benefits__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--haus-space-gap-xl);
+  margin-block-start: var(--haus-space-stack-3xl);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .benefits__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.benefit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--haus-space-stack-sm);
+  padding: var(--haus-space-inset-2xl);
+  border-block-start: 4px solid var(--tidewater-seafoam-400);
+}
+
+.benefit__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-block-end: var(--haus-space-stack-xs);
+  border-radius: var(--haus-radius-pill);
+  background-color: var(--tidewater-seafoam-200);
+  color: var(--haus-color-primary-default);
+}
+
+.benefit__icon svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.benefit__title {
+  color: var(--haus-color-primary-default);
+  font-size: var(--haus-type-heading-size);
+  line-height: var(--haus-type-heading-leading);
+  letter-spacing: var(--haus-type-heading-tracking);
+}
+
+.benefit__body {
+  color: var(--haus-color-ink-secondary);
+  font-size: var(--haus-type-body-lg-size);
+  line-height: var(--haus-type-body-lg-leading);
+}
+
+/* ── Sign-up ────────────────────────────────────────────────────────────── */
+
+.signup {
+  scroll-margin-block-start: var(--haus-space-inset-md);
+  padding-block-start: var(--haus-space-inset-2xl);
+}
+
+.signup:focus {
+  outline: none;
+}
+
+.signup__inner {
+  display: grid;
+  gap: var(--haus-space-gap-4xl);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .signup__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--haus-space-gap-6xl);
+  }
+}
+
+.signup__lede {
+  margin-block-start: var(--haus-space-stack-lg);
+  color: var(--haus-color-ink-secondary);
+  max-width: 34rem;
+}
+
+.signup__points {
+  display: grid;
+  gap: var(--haus-space-stack-sm);
+  margin-block-start: var(--haus-space-stack-2xl);
+  padding: 0;
+  list-style: none;
+}
+
+.signup__points li {
+  display: flex;
+  align-items: center;
+  gap: var(--haus-space-gap-sm);
+  font-weight: var(--haus-weight-emphasis);
+}
+
+.signup__points li::before {
+  content: '';
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--haus-radius-pill);
+  background-color: var(--tidewater-seafoam-400);
+  box-shadow: 0 0 0 3px var(--tidewater-seafoam-200);
+}
+
+.signup__card {
+  padding: var(--haus-space-inset-xl);
+}
+
+@media (min-width: 48rem) {
+  .signup__card {
+    padding: var(--haus-space-inset-4xl);
+  }
+}
+
+/* ── Form ───────────────────────────────────────────────────────────────── */
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--haus-space-stack-xl);
+
+  /* A field's edge has to reach 3:1 against the card (WCAG 1.4.11). haus draws
+     Input and Select with border-default, which is a decorative hairline in
+     this brand, so inside the form that role takes the control edge instead. */
+  --haus-color-border-default: var(--haus-color-border-control);
+}
+
+.signup-form__note {
+  color: var(--haus-color-ink-secondary);
+  font-size: var(--haus-type-body-sm-size);
+}
+
+.signup-form__submit {
+  width: 100%;
+  font-weight: var(--haus-weight-bold);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--haus-space-stack-2xs);
+}
+
+/* Matches the label Input draws for itself, so the Select's reads the same. */
+.field__label {
+  align-self: flex-start;
+  color: var(--haus-color-ink-primary);
+  font-family: var(--haus-font-sans);
+  font-size: var(--haus-type-label-field-size);
+  font-weight: var(--haus-type-label-field-weight);
+  line-height: var(--haus-type-label-field-leading);
+  letter-spacing: var(--haus-type-label-field-tracking);
+  cursor: default;
+}
+
+.field__required {
+  margin-inline-start: var(--haus-space-stack-2xs);
+  color: var(--haus-color-error-default);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+
+.site-footer {
+  padding-block: var(--haus-space-inset-3xl);
+  border-block-start: var(--haus-border-width-default) solid var(--haus-color-border-default);
+  color: var(--haus-color-ink-secondary);
+  font-size: var(--haus-type-body-sm-size);
+}
+
+/* ── Toast region ───────────────────────────────────────────────────────── */
+/* haus's Toast is only the surface (no positioning, no timer); where it sits
+   and how long it stays are this page's job. */
+
+.toast-region {
+  position: fixed;
+  z-index: var(--haus-z-toast);
+  inset-inline: var(--haus-space-inset-md);
+  inset-block-end: var(--haus-space-inset-md);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast-region > * {
+  pointer-events: auto;
+}
+
+@media (min-width: 48rem) {
+  .toast-region {
+    inset-inline: auto var(--haus-space-inset-xl);
+    inset-block-end: var(--haus-space-inset-xl);
+    justify-content: flex-end;
+  }
+}
+
+/* ── Limited-spots notice ───────────────────────────────────────────────── */
+
+.signup__notice {
+  margin-block-start: var(--haus-space-stack-3xl);
+  max-width: 34rem;
+  font-size: var(--haus-type-body-size);
+}
+
+.signup__notice strong {
+  font-weight: var(--haus-weight-bold);
+  color: var(--haus-color-info-on-subtle);
+}

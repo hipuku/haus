@@ -1,6 +1,6 @@
 # haus: architecture
 
-How the workspace is built: the five packages and what depends on what, which products consume
+How the workspace is built: the seven packages and what depends on what, which products consume
 which packages, how the token files are generated, how the components are compiled, how a release
 reaches npm, and what is tested. The design decisions themselves are in [`DESIGN.md`](./DESIGN.md).
 
@@ -14,6 +14,11 @@ flowchart LR
     subgraph COLOUR ["colour and measurement"]
         U["@hipuku/colour"]
         P["@hipuku/style-probe"]
+        D["@hipuku/dtcg"]
+    end
+    subgraph TOOLING ["motion and tooling"]
+        M["@hipuku/motion"]
+        G["@hipuku/config"]
     end
     SB["apps/storybook"]
 
@@ -44,9 +49,11 @@ A pnpm workspace with packages under `packages/` and two apps. `apps/storybook` 
 packages the way an outside project would. `apps/docs` is the documentation site, Next and Fumadocs,
 with one page per component in `registry.json`; it renders the Storybook stories through
 `composeStories` and generates each API table from the component's source. Two packages are the design system
-(`@hipuku/tokens`, `haus-components`); three are the colour and measurement libraries that the
-products' auditing and colour tools were written against. Each is versioned and published on its
-own, and none is private to the workspace.
+(`@hipuku/tokens`, `haus-components`); three are the colour, measurement and token-conversion
+libraries that the products' auditing and colour tools were written against (`@hipuku/colour`,
+`@hipuku/style-probe`, `@hipuku/dtcg`); `@hipuku/motion` is the motion engine, and `@hipuku/config` is
+the shared TypeScript, Prettier and prose configuration. Each is versioned and published on its own,
+and none is private to the workspace.
 
 Inside the workspace a package depends on another through `workspace:^`, resolved through the
 dependency's `dist/`. That directory is gitignored, so nothing typechecks or tests across a package
@@ -61,6 +68,8 @@ boundary until the workspace is built; CI builds first for that reason.
 | `@hipuku/colour`      | 0.1.1   | Contrast, CIEDE2000, clustering, name matching, OKLCH and hue families; 31,900 named colours on `/names`        | `chroma-js`      | tsc        |
 | `@hipuku/style-probe` | 1.0.2   | Computed-style extraction in the page, normalisation in Node                                                    | `@hipuku/colour` | tsup       |
 | `@hipuku/dtcg`        | 0.1.1   | Token conversion between DTCG, Figma, Tokens Studio and Tailwind v4, with a loss report, and the `dtcg` command | `culori`         | tsc        |
+| `@hipuku/motion`      | 0.1.1   | Role duration caps, spring maths compiled to CSS `linear()`, sheet drag physics and presence state              | nothing          | tsc        |
+| `@hipuku/config`      | 0.1.1   | Shared TypeScript, Prettier and prose configuration, plus the em dash and blocked-name checks                   | nothing          | none       |
 
 Every package above is live on npm, released through CI with provenance. `@hipuku/tokens` and
 `haus-components` publish ESM and CommonJS with their own types, and `main` points at the

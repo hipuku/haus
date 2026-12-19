@@ -43,3 +43,6 @@ figma/baseline.json
 # tests. Formatting one changes what is being tested.
 packages/*/src/fixtures/
 .vercel
+
+# Evaluation outputs, kept byte for byte as each run wrote them.
+skills/*/evals/

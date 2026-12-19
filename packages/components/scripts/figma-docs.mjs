@@ -404,8 +404,8 @@ const startedPage = shell(
 <div class="frame">
   <h3>Frame 1 · What this file is</h3>
   <p>Three sentences, no more. Something close to:</p>
-  <div class="callout"><p>haus is a design system of ${18} components on a four-layer token
-  architecture, published to npm as five packages and consumed by three products. This file is the
+  <div class="callout"><p>haus is a design system of 23 components on a four-layer token
+  architecture, published to npm as seven packages and consumed by four products. This file is the
   design half. The code is at <code>github.com/hipuku/haus</code> and the component API is the same
   in both.</p></div>
   <p>Then the version, so the file dates itself:

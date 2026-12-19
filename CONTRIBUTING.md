@@ -2,16 +2,19 @@
 
 ## The shape of the thing
 
-Five packages in a pnpm workspace, plus a Storybook that consumes them the way a
-consumer would.
+Seven packages in a pnpm workspace, plus a Storybook that consumes them the way a
+consumer would, and the docs site.
 
 ```text
 packages/tokens          the system: primitives, brand, semantics, motion
-packages/components      twenty React components built on it
-packages/colour-utils    contrast, ramps, perceptual distance
-packages/colour-names    a name for a colour
+packages/components      twenty-three React components built on it
+packages/colour          contrast, ramps, perceptual distance, and a name for a colour
 packages/style-probe     reads computed styles off a live page
+packages/dtcg            converts tokens between DTCG, Figma, Tokens Studio and Tailwind
+packages/motion          duration caps, springs and drag physics
+packages/config          shared TypeScript, Prettier and prose configuration
 apps/storybook           what a reviewer opens
+apps/docs                docs.hipuku.dev
 ```
 
 ```bash

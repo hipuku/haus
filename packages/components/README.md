@@ -1,6 +1,6 @@
 # haus-components
 
-Twenty accessible React components built on [`@hipuku/tokens`](../tokens).
+Twenty-three accessible React components built on [`@hipuku/tokens`](../tokens).
 
 ## Install
 

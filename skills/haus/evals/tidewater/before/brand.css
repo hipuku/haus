@@ -1,0 +1,137 @@
+/* ─── Tidewater Swim School: a haus brand ─────────────────────────────────────
+   Written against the brand contract in @hipuku/tokens/brand.css, the same way
+   brands/vault.css is: the brand brings its own ramps, then says which step of
+   them each role takes. Components and semantics.css are untouched.
+
+   Applied with <html data-haus-theme="tidewater"> (see index.html). A named
+   brand stays light whatever the OS says, which is right for this palette.
+
+   Brand colours from the client:
+     ocean     #0B3D5C  primary
+     sea-foam  #7FD1C7  accent
+     sand      #F4EBDD  backgrounds
+
+   Contrast (WCAG 2.x), checked for the pairs that carry text or a control edge:
+     white on ocean-500           11.44:1
+     ocean-500 on sand-200         9.68:1
+     ink-primary on sand-200      13.78:1
+     ink-secondary on sand-200     6.90:1
+     ink-tertiary on sand-200      5.10:1  (placeholder text, so held to 4.5)
+     border-control on sand-200    3.55:1  (WCAG 1.4.11 needs 3)
+     ocean-500 on seafoam-400      6.45:1
+     white on seafoam-800          6.36:1  (success, solid)
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@layer haus.brand {
+  [data-haus-theme='tidewater'] {
+    /* ── Ramps ─────────────────────────────────────────────────────────────
+       Prefixed with the brand so they cannot collide with haus's own ramps
+       or anyone else's. */
+    --tidewater-ocean-100: #e3eef4;
+    --tidewater-ocean-200: #c9dce7;
+    --tidewater-ocean-300: #b5cfdf;
+    --tidewater-ocean-400: #1f6a94;
+    --tidewater-ocean-500: #0b3d5c; /* the brand blue */
+    --tidewater-ocean-600: #082f47;
+    --tidewater-ocean-700: #06253a;
+    --tidewater-ocean-900: #072a40;
+
+    --tidewater-seafoam-100: #e3f5f2;
+    --tidewater-seafoam-200: #b9eae3;
+    --tidewater-seafoam-300: #a9e0d8;
+    --tidewater-seafoam-400: #7fd1c7; /* the brand accent */
+    --tidewater-seafoam-700: #0e5e55;
+    --tidewater-seafoam-800: #136b61;
+    --tidewater-seafoam-900: #0a3d37;
+
+    --tidewater-sand-50: #fffcf7;
+    --tidewater-sand-100: #fbf6ee;
+    --tidewater-sand-200: #f4ebdd; /* the brand sand */
+    --tidewater-sand-300: #eadfcc;
+    --tidewater-sand-400: #e2d6c2;
+    --tidewater-sand-500: #cdbfa8;
+
+    --tidewater-slate-400: #a3adb3;
+    --tidewater-slate-500: #6e7e88;
+    --tidewater-slate-600: #56656f;
+    --tidewater-slate-700: #3d5260;
+    --tidewater-slate-900: #10222e;
+    --tidewater-white: #ffffff;
+
+    /* ══ BASE TIER ═════════════════════════════════════════════════════════ */
+
+    /* ── Surfaces ── */
+    --haus-brand-surface-default: var(--tidewater-sand-50);
+    --haus-brand-surface-subtle: var(--tidewater-sand-200);
+    --haus-brand-surface-raised: var(--tidewater-sand-50);
+    --haus-brand-surface-overlay: var(--tidewater-white);
+    --haus-brand-surface-sunken: var(--tidewater-sand-300);
+    --haus-brand-surface-inverse: var(--tidewater-ocean-500);
+    --haus-brand-surface-disabled: var(--tidewater-sand-300);
+    --haus-brand-surface-inverse-hover: oklch(from var(--tidewater-white) l c h / 0.1);
+
+    /* ── Ink ── */
+    --haus-brand-ink-primary: var(--tidewater-slate-900);
+    --haus-brand-ink-secondary: var(--tidewater-slate-700);
+    --haus-brand-ink-tertiary: var(--tidewater-slate-600);
+    --haus-brand-ink-placeholder: var(--tidewater-slate-600);
+    --haus-brand-ink-disabled: var(--tidewater-slate-400);
+    --haus-brand-ink-inverse: var(--tidewater-white);
+    --haus-brand-ink-link: var(--tidewater-ocean-500);
+    --haus-brand-ink-on-primary: var(--tidewater-white);
+
+    /* ── Borders ── */
+    --haus-brand-border-subtle: var(--tidewater-sand-300);
+    --haus-brand-border-default: var(--tidewater-sand-400);
+    --haus-brand-border-strong: var(--tidewater-slate-500); /* checkbox edge: a control, so 3:1 */
+    --haus-brand-border-control: var(--tidewater-slate-500);
+    --haus-brand-border-disabled: var(--tidewater-sand-400);
+    --haus-brand-border-inverse: oklch(from var(--tidewater-white) l c h / 0.3);
+    --haus-brand-border-inverse-hover: oklch(from var(--tidewater-white) l c h / 0.5);
+
+    /* ── Primary ── */
+    --haus-brand-primary-default: var(--tidewater-ocean-500);
+    --haus-brand-primary-hover: var(--tidewater-ocean-600);
+    --haus-brand-primary-pressed: var(--tidewater-ocean-700);
+    --haus-brand-primary-subtle: var(--tidewater-ocean-100);
+    --haus-brand-primary-on-subtle: var(--tidewater-ocean-500);
+    --haus-brand-primary-disabled: var(--tidewater-sand-400);
+
+    /* ── Backdrop ── */
+    --haus-brand-backdrop: oklch(from var(--tidewater-ocean-700) l c h / 0.6);
+
+    /* ══ FEEDBACK TIER (two ramps, each complete) ══════════════════════════
+       Info and success take the brand's own blues and greens; warning and
+       error are inherited from haus, since a red that means "wrong" should not
+       be re-decided per client. */
+
+    /* ── Info: ocean ── */
+    --haus-brand-info-subtle: var(--tidewater-ocean-100);
+    --haus-brand-info-border: var(--tidewater-ocean-300);
+    --haus-brand-info-default: var(--tidewater-ocean-400);
+    --haus-brand-info-on-subtle: var(--tidewater-ocean-500);
+    --haus-brand-info-on-default: var(--tidewater-white);
+    --haus-brand-info-emphasis: var(--tidewater-ocean-900);
+
+    /* ── Success: sea-foam ── */
+    --haus-brand-success-subtle: var(--tidewater-seafoam-100);
+    --haus-brand-success-border: var(--tidewater-seafoam-300);
+    --haus-brand-success-default: var(--tidewater-seafoam-400);
+    --haus-brand-success-on-subtle: var(--tidewater-seafoam-700);
+    --haus-brand-success-on-default: var(--tidewater-ocean-500);
+    --haus-brand-success-solid: var(--tidewater-seafoam-800);
+    --haus-brand-success-emphasis: var(--tidewater-seafoam-900);
+
+    /* ══ FORM TIER (two groups, each complete) ═════════════════════════════ */
+
+    /* ── Radius: rounder than haus, friendlier for a swim school ── */
+    --haus-brand-radius-control: var(--haus-radius-md);
+    --haus-brand-radius-surface: var(--haus-radius-xl);
+    --haus-brand-radius-overlay: var(--haus-radius-xl);
+    --haus-brand-radius-marker: var(--haus-radius-sm);
+
+    /* ── Typeface: system faces, so nothing has to be fetched ── */
+    --haus-brand-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --haus-brand-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+}
